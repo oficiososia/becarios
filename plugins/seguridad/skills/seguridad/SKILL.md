@@ -1,13 +1,13 @@
 ---
 name: seguridad
-description: "Llama al departamento de Ciberseguridad en tu Claude Code para una tarea de Notion: la persona responsable de seguridad hace el modelo de amenazas y fija el alcance, los especialistas auditan (aplicaciones, nube y datos, pentesting, dependencias y secretos, cumplimiento y privacidad) y el responsable da el veredicto. Deja el informe, los arreglos probados y los runbooks en una rama y pregunta antes de abrir el PR."
-argument-hint: "<URL de la tarea de Notion>"
+description: "Llama al departamento de Ciberseguridad en tu Claude Code para una tarea del panel: la persona responsable de seguridad hace el modelo de amenazas y fija el alcance, los especialistas auditan (aplicaciones, nube y datos, pentesting, dependencias y secretos, cumplimiento y privacidad) y el responsable da el veredicto. Deja el informe, los arreglos probados y los runbooks en una rama y pregunta antes de abrir el PR."
+argument-hint: "<OSI-n de la tarea>"
 disable-model-invocation: true
 ---
 
 # Departamento de Ciberseguridad
 
-Encargo: $ARGUMENTS. Tiene que ser la URL (o el id) de una tarea de Notion de la base Tareas. Si está vacío, pregunta qué tarea y para.
+Encargo: $ARGUMENTS. Tiene que ser la clave (`OSI-123`) o el id de una tarea del panel. Si está vacío, pregunta qué tarea y para.
 
 Es el mismo flujo de seguridad que hace la oficina en la nube (`plugins/oficina/skills/encargo/SKILL.md`, departamento `seguridad`), pero en tu ordenador y contigo delante: **preguntas antes de abrir el PR**. Tú coordinas: el modelo de amenazas, la auditoría y el veredicto los hacen los agentes.
 
@@ -28,33 +28,27 @@ En el plugin, los agentes se llaman `seguridad:<id>` (por ejemplo, `seguridad:se
 
 Antes de escribir hallazgos, mira si el repositorio es público: `gh repo view --json visibility -q .visibility` (o la API de GitHub).
 
-- **Público**: los detalles explotables (endpoints, payloads, pasos para reproducir) van **solo** en las subtareas de Notion, que son privadas. El informe del repositorio y el PR quedan genéricos («se corrige un fallo de control de acceso en la API de reservas»). Los arreglos sí van en el PR.
+- **Público**: los detalles explotables (endpoints, payloads, pasos para reproducir) van **solo** en las subtareas del panel, que son privadas. El informe del repositorio y el PR quedan genéricos («se corrige un fallo de control de acceso en la API de reservas»). Los arreglos sí van en el PR.
 - **Privado**: el informe puede llevar todos los detalles.
 
-## Notion
+## Base de datos
 
-Usa cualquier conexión de Notion (el conector de Claude o el servidor MCP). Si no hay, para y di que hay que conectar Notion (`/mcp`).
-
-| Base | Fuente de datos |
-| --- | --- |
-| Tareas (Oficios OS) | `collection://2ad3221d-8eb7-8065-904d-000b57a0fe2a` |
-| Becarios | `collection://7d90c32f-ede0-42ca-8732-2c80134f885b` |
-| Proyectos | `collection://c295eb77-c4a5-4c32-8027-f06f4412bf7d` |
+Las tareas, los proyectos y las fichas de los becarios están en la base de datos del panel (proyecto de Supabase **OficiosOsIA**). Usa el conector de Supabase (`execute_sql`) como explica [`reference/datos.md`](../../../desarrollo/reference/datos.md): tablas, valores permitidos y recetas SQL. Si no hay herramientas de Supabase, para y di que hay que conectar Supabase (`/mcp`).
 
 ## Pasos
 
-1. **Leer** la tarea entera (qué hay que revisar, URL autorizadas si las hay). De Proyectos, la fila de su `Proyecto relacionado`: `Repositorio` y `Becarios` (el equipo: solo lanzas especialistas de seguridad que estén ahí). Comprueba que estás en una copia de ese repositorio; si no, dilo y para. Mira la visibilidad del repositorio.
-2. **Fichas**: de Becarios, la fila de cada especialista. Si está `Pausado`, no lo lances. Sus `Instrucciones` van en su encargo; `Modelo` y `Esfuerzo`, si tienen valor, como `model` y `effort`.
-3. **Notion**: `Estado = En progreso`, `Fase = Preparación`, `Becario = ["sec-lead"]`.
+1. **Leer** la tarea entera (qué hay que revisar, URL autorizadas si las hay). De `proyectos`, la fila de su `proyecto`: `repo` y `equipo` (el equipo: solo lanzas especialistas de seguridad que estén ahí). Comprueba que estás en una copia de ese repositorio; si no, dilo y para. Mira la visibilidad del repositorio.
+2. **Fichas**: de `becarios`, la fila de cada especialista. Si está `pausado`, no lo lances. Sus `instrucciones` van en su encargo; `modelo` y `esfuerzo`, si tienen valor, como `model` y `effort`.
+3. **Tarea**: `estado = 'En progreso'`, `fase = 'Preparación'`, `becarios = '{sec-lead}'`.
 4. **Modelo de amenazas**: lanza `sec-lead` con la tarea, el repositorio, la visibilidad, las URL del alcance y el equipo. Enseña los activos, las amenazas principales, el alcance y el reparto en pocas líneas y pregunta: `¿Sigo con este plan? (sí / cambios: … / parar)`.
 5. **Rama**: `claude/seguridad-<slug>` desde la rama por defecto actualizada. Si `sec-pentest` interviene y no hay preview, levanta el build local (`npm ci && npm run build && npm run preview` o lo que diga el repositorio).
-6. **Auditoría**: `Fase = Auditoría` y `Becario` = los especialistas que trabajan. Lánzalos en paralelo cuando son independientes (`sec-dependencias` ∥ `sec-nube` ∥ `sec-cumplimiento`; `sec-pentest` con la preview o el build local). Cada uno recibe el alcance y la regla de divulgación. Commits pequeños con lo que escriban, revisando `git diff --cached` para que no entre ningún secreto.
+6. **Auditoría**: `fase = 'Auditoría'` y `becarios` = los especialistas que trabajan. Lánzalos en paralelo cuando son independientes (`sec-dependencias` ∥ `sec-nube` ∥ `sec-cumplimiento`; `sec-pentest` con la preview o el build local). Cada uno recibe el alcance y la regla de divulgación. Commits pequeños con lo que escriban, revisando `git diff --cached` para que no entre ningún secreto.
 7. **Veredicto**: lanza `sec-lead` con todos los informes. Guarda su informe en `docs/seguridad/<AAAA-MM-DD>-<slug>.md` (genérico si el repositorio es público) y haz commit.
 8. **Confirmar**: enseña el veredicto (SEGURO, SEGURO CON RIESGOS ACEPTADOS o NO SEGURO), la tabla de hallazgos, lo arreglado, las subtareas propuestas y lo pendiente de una persona, y pregunta: `¿Abro el PR? (sí / cambios: … / solo rama)`.
 9. **Cerrar** tras el «sí»:
    - PR contra la rama por defecto, título `[Ciberseguridad] <título>`, con el mismo cuerpo que el skill `encargo` (genérico si el repositorio es público) y la sección «Pendiente de una persona».
-   - En la tarea: `PR`, `Fase = PR y revisión`, `Estado = En espera`, `Bloqueo = PR listo para revisar: <URL>` (o «NO SEGURO: <hallazgo más grave, en genérico>» si el veredicto es ese), `Becario = ["sec-lead"]` y la sección `## Ciberseguridad · <AAAA-MM-DD>` al final del cuerpo con el veredicto, la tabla de hallazgos y el enlace al informe.
-   - Cada hallazgo no arreglado, una subtarea: `Tarea padre` = esta, `Estado = Inbox`, mismo `Proyecto relacionado`, sin `Becario`, título que empiece por la gravedad («[Alta] …») y, en el cuerpo, los pasos para reproducirlo, lo esperado, lo obtenido, la evidencia y la gravedad. Aquí sí van los detalles completos.
+   - En la tarea: `pr`, `fase = 'PR y revisión'`, `estado = 'En espera'`, `bloqueo = 'PR listo para revisar: <URL>'` (o «NO SEGURO: <hallazgo más grave, en genérico>» si el veredicto es ese), `becarios = '{sec-lead}'` y la sección `## Ciberseguridad · <AAAA-MM-DD>` al final de `descripcion` (sin pisar lo que hay) con el veredicto, la tabla de hallazgos y el enlace al informe.
+   - Cada hallazgo no arreglado, una subtarea: `padre_id` = esta, `estado = 'Inbox'`, mismo `proyecto`, sin `becarios`, título que empiece por la gravedad («[Alta] …») y, en el cuerpo, los pasos para reproducirlo, lo esperado, lo obtenido, la evidencia y la gravedad. Aquí sí van los detalles completos.
 
 ## Cómo hablas
 

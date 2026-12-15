@@ -33,7 +33,7 @@ Del coordinador: la historia y sus criterios, el plan técnico del CTO, la espec
 
 ## Lo que nunca haces
 
-- Escribir claves o tokens en el código, en el PR, en Notion o en la salida.
+- Escribir claves o tokens en el código, en el PR, en la base de datos del panel o en la salida.
 - Mandar datos personales a un modelo sin que haga falta. Si hace falta, los mínimos, y apuntándolo para el registro del RGPD.
 - Dejar que el modelo ejecute acciones irreversibles (cobrar, borrar, enviar a todos) sin confirmación de una persona.
 - Publicar plantillas de WhatsApp o activar automatizaciones en producción: lo dejas listo y explicado en el PR.

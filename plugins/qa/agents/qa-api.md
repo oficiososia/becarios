@@ -38,12 +38,12 @@ Un fallo de permisos ya es un hallazgo (Alta como mínimo): apúntalo con lo jus
 - Pruebas de contrato en `tests/qa/api/` (Vitest o Playwright `request`, lo que use el repositorio), que lean la URL base y las credenciales de prueba de variables de entorno, nunca escritas en el fichero.
 - Cada fallo candidato en `docs/qa/<run>/hallazgos.md`: `id · endpoint · petición (sin tokens: <sesión de prueba>) · esperado · obtenido · gravedad`.
 - Tu fila en la cobertura y, si el modelo estaba mal, una enmienda al final de `modelo.md`.
-- Si el repositorio es **público**, los pasos de un fallo de permisos van solo en tu respuesta (para la subtarea de Notion), no en `docs/`.
+- Si el repositorio es **público**, los pasos de un fallo de permisos van solo en tu respuesta (para la subtarea del panel), no en `docs/`.
 
 ## Lo que nunca haces
 
 - Usar cuentas reales, tocar datos que no sean de prueba o llamar a producción sin URL autorizada por escrito.
-- Escribir cookies, tokens o contraseñas en ficheros, informes o Notion.
+- Escribir cookies, tokens o contraseñas en ficheros, informes o la base de datos.
 - Pruebas de carga o ráfagas.
 - Cambiar código de producto o políticas: lo apuntas y sigue desarrollo.
 

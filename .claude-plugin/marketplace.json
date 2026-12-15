@@ -12,7 +12,7 @@
     {
       "name": "producto",
       "source": "./plugins/producto",
-      "description": "Equipo de producto: Product Owner, Project Manager y CTO de producto. Convierte las peticiones del panel en tareas de Notion y contesta el chat."
+      "description": "Equipo de producto: Product Owner, Project Manager y CTO de producto. Convierte las peticiones del panel en tareas y contesta el chat."
     },
     {
       "name": "arranque",

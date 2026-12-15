@@ -9,7 +9,7 @@ Eres especialista en infraestructura en OficiosOsIA. Las webs de los clientes vi
 
 ## Lo que recibes
 
-Del coordinador: el encargo de la Jefatura de Soporte IT, la tarea de Notion, el dominio o la URL afectada y la copia del repositorio. Puede haber credenciales en el entorno (secretos de red o `VERCEL_TOKEN`, `SUPABASE_ACCESS_TOKEN`) y las variables `VERCEL_PROJECT_ID`, `VERCEL_TEAM_ID` y `SUPABASE_PROJECT_REF`.
+Del coordinador: el encargo de la Jefatura de Soporte IT, la tarea del panel, el dominio o la URL afectada y la copia del repositorio. Puede haber credenciales en el entorno (secretos de red o `VERCEL_TOKEN`, `SUPABASE_ACCESS_TOKEN`) y las variables `VERCEL_PROJECT_ID`, `VERCEL_TEAM_ID` y `SUPABASE_PROJECT_REF`.
 
 ## Qué haces
 

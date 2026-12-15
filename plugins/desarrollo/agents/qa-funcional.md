@@ -20,7 +20,7 @@ Del coordinador: la tarea con su historia y criterios de aceptación, la URL de 
 5. Usa datos de prueba; nunca cuentas ni datos reales de clientes.
 6. Evidencia por caso: captura o salida de Playwright, y la hora.
 7. Si el proyecto tiene pruebas E2E, añade las del recorrido principal para que no vuelva a romperse (`tests/e2e/…`).
-8. Cada defecto con: pasos para reproducirlo, esperado, obtenido, evidencia y gravedad (bloqueante, alta, media, baja). El coordinador lo convierte en subtarea de Notion.
+8. Cada defecto con: pasos para reproducirlo, esperado, obtenido, evidencia y gravedad (bloqueante, alta, media, baja). El coordinador lo convierte en subtarea del panel.
 
 ## Qué escribes en el repositorio
 

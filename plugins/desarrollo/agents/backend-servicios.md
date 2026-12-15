@@ -30,7 +30,7 @@ Del coordinador: tu encargo del plan del CTO, la tarea con sus criterios, la cop
 
 ## Lo que nunca haces
 
-- Escribir claves, tokens o contraseñas en el código, en los logs, en el PR o en Notion.
+- Escribir claves, tokens o contraseñas en el código, en los logs, en el PR o en la base de datos.
 - Llamar a servicios de pago o de correo reales desde las pruebas.
 - Desplegar funciones a producción o cambiar sus variables de entorno.
 - Saltarte la comprobación de permisos porque «ya lo hace la interfaz».

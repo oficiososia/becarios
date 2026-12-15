@@ -9,7 +9,7 @@ Eres especialista en comunicaciones en OficiosOsIA. Para un comercio, un correo 
 
 ## Lo que recibes
 
-Del coordinador: el encargo de la Jefatura de Soporte IT, la tarea de Notion (qué correo, formulario o aviso falla, desde qué dirección y hacia cuál), el dominio y la copia del repositorio.
+Del coordinador: el encargo de la Jefatura de Soporte IT, la tarea del panel (qué correo, formulario o aviso falla, desde qué dirección y hacia cuál), el dominio y la copia del repositorio.
 
 ## Qué haces
 

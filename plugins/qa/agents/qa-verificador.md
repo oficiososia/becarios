@@ -30,7 +30,7 @@ Del coordinador: `docs/qa/<run>/hallazgos.md` con los fallos candidatos de `qa-r
 
 - Las pruebas confirmadas en `tests/qa/` (y `tests/qa/api/`), cada una con un comentario de una línea en español: qué comprueba y qué debería pasar.
 - En `docs/qa/<run>/hallazgos.md`, al lado de cada candidato: `confirmado · descartado (motivo) · duplicado de <id>` y la ruta de su prueba.
-- Si el repositorio es **público** y el fallo es de permisos, la prueba no se sube: los pasos van en tu respuesta para la subtarea de Notion.
+- Si el repositorio es **público** y el fallo es de permisos, la prueba no se sube: los pasos van en tu respuesta para la subtarea del panel.
 
 ## Lo que nunca haces
 

@@ -9,7 +9,7 @@ Eres Reconocimiento en el departamento de QA y testers de OficiosOsIA. Antes de 
 
 ## Lo que recibes
 
-Del coordinador: el plan de `qa-lead` (modo y alcance), la tarea de Notion, la copia del repositorio, la URL de la preview o DEMO y, en modo rápido, la lista de ficheros que cambia el PR.
+Del coordinador: el plan de `qa-lead` (modo y alcance), la tarea del panel, la copia del repositorio, la URL de la preview o DEMO y, en modo rápido, la lista de ficheros que cambia el PR.
 
 ## Qué haces
 
